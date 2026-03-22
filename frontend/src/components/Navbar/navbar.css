@@ -1,0 +1,166 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 🔥 FIX */
+  width: 100%;
+  padding: 0 16px;
+  border-bottom: 1px solid #eee;
+  background: white;
+  height: 88px;
+  position: fixed;
+  top: 0;
+  z-index: 100;
+}
+
+/* Right side */
+.rightside {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex: 1;
+  gap: 30px;
+  /* margin-left: 40px; */
+}
+
+/* Delivery */
+.delivery {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+/* Search */
+.search {
+  flex: 1;                /* 🔥 MAIN FIX */
+  max-width: 700px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #dddddd5a;
+  background: #f8f8f8;
+  border-radius: 10px;
+  padding: 0 10px;
+}
+
+/* Input */
+.search input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+}
+
+/* Login */
+.login button {
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+}
+.login{
+  display: block;
+}
+
+/* Cart */
+/* .cart {
+  background: #e5e5e5;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  width: auto;
+  gap:5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cart button {
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+} */
+
+.cart {
+  background: #e5e5e5;
+  padding: 15px 15px;
+  border-radius: 8px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px; /* 🔥 fix */
+
+  cursor: not-allowed; /* disabled feel */
+  transition: 0.3s;
+}
+
+.cart button {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: inherit; /* parent ka cursor follow kare */
+  color: #666;
+}
+
+/* icon size control */
+.cart-icon {
+  font-size: 20px !important;
+  color: #666;
+}
+
+.mobile-top {
+    display: none;
+  }
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    padding: 10px;
+  }
+
+  .rightside {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-left: 0;
+  }
+
+  /* 🔥 Delivery + Login same row */
+  .mobile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .delivery {
+    display: block;
+  }
+
+  .search {
+    width: 100%;
+    max-width: none;
+  }
+
+  .cart {
+    display: none;
+  }
+  .login{
+    display: none;
+  } 
+  .login_responsive{
+    display: block;
+  }
+  .login_responsive button{
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  
+}

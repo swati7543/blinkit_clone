@@ -1,0 +1,69 @@
+.category-container {
+  max-width: 1280px;   /* Blinkit layout width */
+  margin: 0 auto;
+  padding: 20px 16px;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr); /* exact row feel */
+  gap: 22px 18px;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* 👇 Image container (MOST IMPORTANT) */
+.category-card img {
+  width: 100%;
+  max-width: 90px;
+  height: 90px;
+  object-fit: contain;
+
+  background: #f7f8fa;   /* Blinkit grey bg */
+  border-radius: 16px;
+  padding: 10px;
+
+  transition: all 0.2s ease;
+}
+
+/* 👇 Text */
+.category-title {
+  margin-top: 8px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-align: center;
+  color: #1c1c1c;
+
+  line-height: 1.2;
+  max-width: 90px;      /* wrap like Blinkit */
+}
+
+/* 👇 Hover effect (very subtle like Blinkit) */
+.category-card:hover img {
+  transform: scale(1.05);
+}
+
+/* 📱 Tablet */
+@media (max-width: 1024px) {
+  .category-container {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* 📱 Mobile */
+@media (max-width: 768px) {
+  .category-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .category-card img {
+    max-width: 75px;
+    height: 75px;
+  }
+
+  .category-title {
+    font-size: 12px !important;
+  }
+}

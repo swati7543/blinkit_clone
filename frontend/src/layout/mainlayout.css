@@ -1,0 +1,51 @@
+.layout{
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: content-box;
+  
+}
+
+/* Navbar full width */
+
+.layout-navbar{
+  width: 100%;
+  border-bottom: 1px solid #eee;
+}
+
+/* Content wrapper */
+
+.layout-content{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  min-height: 80vh;
+}
+
+/* Actual page content */
+
+.layout-main{
+  width: 85%;
+  /* padding: 20px 0; */
+  /* margin-top: 4rem; */
+}
+
+/* Footer */
+
+.layout-footer{
+  width: 100%;
+  border-top: 1px solid #eee;
+}
+
+/* 📱 Mobile */
+@media (max-width: 768px) {
+  .layout-main{
+    width: 100%;
+    /* padding: 0 16px; */
+  }
+  .layout-footer{
+    display: none;
+  }
+  
+}
