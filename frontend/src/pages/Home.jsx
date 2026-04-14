@@ -1,11 +1,10 @@
 import React from "react";
 import HeroSection from "../components/HeroSection/HeroSection";
 import CategoryGrid from "../components/CategoryGrid/CategoryGrid";
-import ProductSlider from "../components/ProductSlider/ProductSlider";
-import Button from "@mui/material/Button";
-import RollingProducts from "../components/ProductSlider/RollingProducts";
 import SnacksSlider from "../components/ProductSlider/SnacksSlider";
 import { Box } from "@mui/material";
+import FruitsSlider from "../components/ProductSlider/FruitsSlider";
+import DairySlider from "../components/ProductSlider/DairySlider";
 
 const Home = () => {
   return (
@@ -15,8 +14,8 @@ const Home = () => {
           <HeroSection />
         </Box>
           <CategoryGrid />
-        <ProductSlider />
-        <RollingProducts />
+        <FruitsSlider />
+        <DairySlider />
         <SnacksSlider />
       </Box>
     </>

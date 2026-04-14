@@ -1,600 +1,296 @@
 import React from "react";
-// import { Box, Typography, Button, CardMedia, CardContent } from "@mui/material";
-import {
-  Box,
-  Typography,
-  Button,
-  Card,
-  CardContent,
-  CardMedia,
-} from "@mui/material";
+import { Box, Typography, Button, Card, CardContent } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import ProductDesc from "./ProductDesc";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../../features/cart/cartSlice";
 
-const ProductLayout = ({ products = [], categories = [], title }) => {
+const ProductLayout = ({
+  products = [],
+  categories = [],
+  title = "",
+  onCategoryClick,
+  activeKey,
+}) => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
   return (
-    <>
-      <Box
-        sx={{
-          width: "100%",
-          border: "1px solid #e0e0e0",
-          borderRadius: 2,
-          position: "relative",
-        }}
-      >
-        {/* top */}
-        <Box sx={{ border: "1px solid #e0e0e0", p: 1 }}>
-          <Typography variant="h6" fontWeight={600} sx={{fontSize:'14px'}}>
-            {`${title} `}
-          </Typography>
-        </Box>
-        {/* center */}
-        <Box sx={{ display: "flex", height: "70vh" }}>
-          <Box
-            sx={{
-              width: '5rem',
-              height: "100%",
-              border: "1px solid #e0e0e0",
-              display: "flex",
-              justifyContent: "flex-start",
-              flexDirection: "column",
-              p: 1,
-              overflowY: "scroll",
-              cursor: "pointer",
-              position: "relative",
-              //   "&::-webkit-scrollbar": { display: "none" }
-            }}
-          >
-            {categories.map((item) => (
-              <Box
-                key={item.id}
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center", // ✅ center horizontally
-                  justifyContent: "center",
-                  width: "100%",
-                  mb: 2,
-                }}
-              >
-                {/* Image Box */}
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: "1280px",
+        margin: "auto",
+        border: "1px solid #eee",
+        // borderRadius: 2,
+        bgcolor: "#fff",
+
+        mb:2,
+        boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
+      }}
+    >
+      {/* 🔝 HEADER */}
+      <Box sx={{ borderBottom: "1px solid #eee", height: '2.2rem', display: "flex", alignItems: "center", px: 2 }}>
+        <Typography sx={{ fontSize: 16, fontWeight: 700 }}>{title}</Typography>
+      </Box>
+
+      {/* 🔥 MAIN LAYOUT */}
+      <Box sx={{ display: "flex", height: "75vh" }}>
+        {/* 🟢 LEFT SIDEBAR */}
+        <Box
+          sx={{
+            width: "85px",
+            borderRight: "1px solid #eee",
+            p: 1,
+            overflowY: "auto",
+            // bgcolor: "#fafafa",
+          }}
+        >
+          {categories.map((item) => (
+            <Box
+              key={item.id}
+              onClick={() => onCategoryClick(item.key)}
+              sx={{
+                mb: 2,
+                textAlign: "center",
+                cursor: "pointer",
+                position: "relative",
+              }}
+            >
+              {/* Active indicator */}
+              {activeKey === item.key && (
                 <Box
                   sx={{
-                    height: "50px",
-                    width: "50px",
-                    borderRadius: "8px",
-                    background: "#f5f5f5",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    overflow: "hidden",
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: "4px",
+                    bgcolor: "#54b226",
+                    borderRadius: 2,
+                  }}
+                />
+              )}
+
+              {/* Image */}
+              <Box
+                sx={{
+                  height: 50,
+                  width: 50,
+                  mx: "auto",
+                  borderRadius: 2,
+                  bgcolor: "#fff",
+                  border:
+                    activeKey === item.key
+                      ? "1px solid #54b226"
+                      : "1px solid #eee",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Box
+                  component="img"
+                  src={item.image}
+                  alt={item.name}
+                  sx={{
+                    maxHeight: "100%",
+                    maxWidth: "100%",
+                    objectFit: "contain",
+                  }}
+                />
+              </Box>
+
+              {/* Name */}
+              <Typography
+                sx={{
+                  fontSize: 10,
+                  fontWeight: activeKey === item.key ? 700 : 500,
+                  mt: 0.5,
+                  color: activeKey === item.key ? "#000" : "#555",
+                }}
+              >
+                {item.name}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
+
+        {/* 🟡 RIGHT PRODUCTS */}
+        <Box
+          sx={{
+            flex: 1,
+            p: 1,
+            display: "flex",
+            flexWrap: "wrap",
+            width: "100%",
+            height: "100%",
+            // gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
+            gap: 1,
+            // justifyContent:'space-between',
+            overflowY: "auto",
+          }}
+        >
+          {products.map((item) => (
+            <Box
+              key={item.id}
+              onClick={() => navigate(`/products/${item.id}`)}
+              sx={{
+                borderRadius: 2,
+                cursor: "pointer",
+                width: { md: "180px", xs: "48%", sm: "48%" },
+                height: "290px",
+                border: "1px solid #eee",
+                boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
+                // p: 1,
+                p: " 0 10px 1px 10px",
+
+                position: "relative",
+                transition: "0.2s",
+                "&:hover": {
+                  boxShadow: "0 3px 10px rgba(0,0,0,0.15)",
+                },
+              }}
+            >
+              {/* 🔵 Discount */}
+              {item.discount > 0 && (
+                <Box
+                  sx={{
+                    position: "absolute",
+                    top: 0,
+                    left: 12,
+                    bgcolor: "#2563eb",
+                    color: "#fff",
+                    fontSize: 10,
+                    fontWeight: 700,
+                    px: 1,
+                    py: "2px",
+                    borderBottomLeftRadius: 4,
+                    borderBottomRightRadius: 4,
                   }}
                 >
-                  <Box
-                    component="img"
-                    src={item.image}
-                    sx={{
-                      maxWidth: "100%",
-                      maxHeight: "100%",
-                      objectFit: "contain",
-                    }}
-                  />
+                  {item.discount}% OFF
+                </Box>
+              )}
+
+              {/* 🖼 IMAGE */}
+              <Box
+                sx={{
+                  height: 140,
+                  borderRadius: 2,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Box
+                  component="img"
+                  src={item.image}
+                  alt={item.name}
+                  sx={{
+                    height: "100%",
+                    width: "100%",
+                    objectFit: "cover",
+                    borderRadius: 2,
+                  }}
+                />
+              </Box>
+
+              {/* 📦 CONTENT */}
+              <Box sx={{ p: 0.5 }}>
+                {/* ⏱ TIME */}
+                <Box
+                  sx={{
+                    bgcolor: "#f1f5f9",
+                    px: 1,
+                    py: "2px",
+                    borderRadius: 1,
+                    fontSize: 10,
+                    fontWeight: 600,
+                    display: "inline-block",
+                    mb: 0.5,
+                  }}
+                >
+                  ⏱ {item.time}
                 </Box>
 
-                {/* Name */}
+                {/* TITLE */}
                 <Typography
-                  variant="caption"
                   sx={{
-                    // mt: 1,
-                    textAlign: "center",
-                    fontWeight: "600",
-                    fontSize: 10,
-                    color: "#000",
-                    // fontWeight: item.active ? "600" : "400",
-                    // color: item.active ? "#000" : "#777",
+                    fontSize: 14,
+                    fontWeight: 600,
+                    height: 40,
+                    overflow: "hidden",
                   }}
                 >
                   {item.name}
                 </Typography>
 
-                {/* Active Indicator */}
-                {/* {item.active && (
-                  <Box
-                    sx={{
-                      position: "absolute",
-                      right: 0,
-                      height: "10%",
-                      width: "4px",
-                      background: "#54b226",
-                      borderRadius: "4px",
-                    }}
-                  />
-                )} */}
-              </Box>
-            ))}
-          </Box>
-          <Box
-            sx={{
-              width: "95%",
-              height: "100%",
-              p: 1,
-              display: "flex",
-              gap: 2,
-              flexWrap: "wrap",
-              overflowY: "scroll",
-              
-            }}
-          >
-            {products.map((item) => (
-              <Card
-                key={item.id}
-                sx={{
-                  minWidth: '183px',
-                  maxWidth: 200,
-                  cursor : 'pointer',
-                  //   height: "18rem",
-                  // flex: "0 0 auto",
-                  borderRadius: 3,
-                  border: "1px solid #e0e0e0",
-                  boxShadow: "0 1px 6px rgba(0,0,0,0.1)",
-                  position: "relative",
-                }}
-              >
-                {/* OFFER TAG */}
-                {/* {item.off && ( */}
+                {/* WEIGHT */}
+                <Typography fontSize={11} color="text.secondary">
+                  {item.weight}
+                </Typography>
+
+                {/* PRICE */}
                 <Box
                   sx={{
-                    position: "absolute",
-                    top: 0,
-                    left: "1rem",
-                    height: "20px",
-                    width: "10px",
                     display: "flex",
+                    justifyContent: "space-between",
                     alignItems: "center",
-                    justifyContent: "center",
-                    bgcolor: "#538CEE",
-                    color: "#fff",
-                    fontSize: 10,
-                    fontWeight: 700,
-                    p: 1,
-                    borderBottomLeftRadius: 5,
-                    borderBottomRightRadius: 5,
-                    zIndex: 2,
+                    mt: 1.5,
                   }}
                 >
-                  {item.discount ? `${item.discount}% OFF` : ""}
-                </Box>
-                {/* )} */}
+                  <Box>
+                    <Typography fontSize={14} fontWeight={700}>
+                      ₹{item.price}
+                    </Typography>
 
-                {/* Image */}
-
-                <CardMedia
-                  component="img"
-                  image={item.image}
-                  alt={item.name}
-                  sx={{
-                    height: 160,
-                    width: "100%",
-                    objectFit: "contain",
-                    // borderRadius: 4,
-                  }}
-                />
-                {/* <img src={item.image} alt={item.name} style={{ height: 160,
-                    width: "100%",objectFit:'contain',}}/> */}
-
-                <CardContent sx={{ p: 1.5 }}>
-                  {/* ETA */}
-                  <Box
-                    sx={{
-                      display: "inline-block",
-                      bgcolor: "#f5f5f5",
-                      px: 1,
-                      py: "2px",
-                      borderRadius: 1,
-                      fontSize: 10,
-                      fontWeight: 700,
-                      mb: 1,
-                    }}
-                  >
-                    {`⏱ ${item.time}`}
-                  </Box>
-
-                  {/* Title */}
-                  <Typography
-                    variant="body2"
-                    sx={{
-                      fontWeight: 600,
-                      fontSize: 13,
-                      height: 36,
-                      overflow: "hidden",
-                    }}
-                  >
-                    {item.name}
-                  </Typography>
-
-                  {/* Weight */}
-                  <Typography variant="caption" color="text.secondary">
-                    {item.weight}
-                  </Typography>
-
-                  {/* Price */}
-                  <Box
-                    sx={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      mt: 1,
-                    }}
-                  >
-                    <Box>
-                      <Typography fontWeight={700} fontSize={13}>
-                        ₹{item.price}
+                    {item.oldPrice && (
+                      <Typography
+                        sx={{
+                          fontSize: 11,
+                          textDecoration: "line-through",
+                          color: "#888",
+                        }}
+                      >
+                        ₹{item.oldPrice}
                       </Typography>
-
-                      {item.oldPrice && (
-                        <Typography
-                          sx={{
-                            fontSize: 11,
-                            textDecoration: "line-through",
-                            color: "gray",
-                          }}
-                        >
-                          ₹{item.oldPrice}
-                        </Typography>
-                      )}
-                    </Box>
-
-                    <Button
-                      variant="outlined"
-                      size="small"
-                      sx={{
-                        borderColor: "#0c831f",
-                        color: "#0c831f",
-                        fontWeight: 700,
-                        borderRadius: 2,
-                        px: 2,
-                        minWidth: "auto",
-                      }}
-                    >
-                      ADD
-                    </Button>
+                    )}
                   </Box>
-                </CardContent>
-              </Card>
-            ))}
-          </Box>
-        </Box>
-        {/* bottom */}
-        <Box>
-          <p>nsbjank</p>
+
+                  <Button
+                  onClick={(e)=>{
+                    e.stopPropagation()
+                    dispatch(addToCart(item))
+                    console.log("Adding to cart", item)
+                    }
+                  }
+                    variant="outlined"
+                    size="small"
+                    sx={{
+                      borderColor: "#0c831f",
+                      color: "#0c831f",
+                      fontWeight: 700,
+                      borderRadius: 1.5,
+                      px: 2.5,
+                      height: "30px",
+                      "&:hover": {
+                        bgcolor: "#0c831f",
+                        color: "#fff",
+                      },
+                    }}
+                  >
+                    ADD
+                  </Button>
+                </Box>
+              </Box>
+            </Box>
+          ))}
         </Box>
       </Box>
-    </>
+{/* bottom desc */}
+      <ProductDesc/>
+    </Box>
   );
 };
 
 export default ProductLayout;
-
-
-
-
-
-
-
-
-
-// import React from "react";
-// // import { Box, Typography, Button, CardMedia, CardContent } from "@mui/material";
-// import {
-//   Box,
-//   Typography,
-//   Button,
-//   Card,
-//   CardContent,
-//   CardMedia,
-// } from "@mui/material";
-
-// const ProductLayout = ({ products = [], categories = [], title }) => {
-//   return (
-//     <>
-//       <Box
-//         sx={{
-//           width: "100%",
-
-//           border: "1px solid #e0e0e0",
-//           borderRadius: 2,
-//           position: "relative",
-//         }}
-//       >
-//         {/* top */}
-//         <Box sx={{ border: "1px solid #e0e0e0", p: 1 }}>
-//           <Typography variant="h6" fontWeight={600} sx={{ fontSize: "14px" }}>
-//             {`${title} `}
-//           </Typography>
-//         </Box>
-//         {/* center */}
-//         <Box sx={{ display: "flex", height: "70vh" }}>
-//           <Box
-//             sx={{
-//               width: "5rem",
-//               height: "100%",
-//               border: "1px solid #e0e0e0",
-//               display: "flex",
-//               justifyContent: "flex-start",
-//               flexDirection: "column",
-//               p: 1,
-//               overflowY: "scroll",
-//               cursor: "pointer",
-//               position: "relative",
-//               //   "&::-webkit-scrollbar": { display: "none" }
-//             }}
-//           >
-//             {categories.map((item) => (
-//               <Box
-//                 key={item.id}
-//                 sx={{
-//                   display: "flex",
-//                   flexDirection: "column",
-//                   alignItems: "center", // ✅ center horizontally
-//                   justifyContent: "center",
-//                   width: "100%",
-//                   mb: 2,
-//                 }}
-//               >
-//                 {/* Image Box */}
-//                 <Box
-//                   sx={{
-//                     height: "50px",
-//                     width: "50px",
-//                     borderRadius: "8px",
-//                     background: "#f5f5f5",
-//                     display: "flex",
-//                     alignItems: "center",
-//                     justifyContent: "center",
-//                     // overflow: "hidden",
-//                   }}
-//                 >
-//                   <Box
-//                     component="img"
-//                     src={item.image}
-//                     sx={{
-//                       maxWidth: "100%",
-//                       maxHeight: "100%",
-//                       objectFit: "contain",
-//                     }}
-//                   />
-//                 </Box>
-
-//                 {/* Name */}
-//                 <Typography
-//                   variant="caption"
-//                   sx={{
-//                     // mt: 1,
-//                     textAlign: "center",
-//                     fontWeight: "600",
-//                     fontSize: 10,
-//                     color: "#000",
-//                     // fontWeight: item.active ? "600" : "400",
-//                     // color: item.active ? "#000" : "#777",
-//                   }}
-//                 >
-//                   {item.name}
-//                 </Typography>
-
-//                 {/* Active Indicator */}
-//                 {/* {item.active && (
-//                   <Box
-//                     sx={{
-//                       position: "absolute",
-//                       right: 0,
-//                       height: "10%",
-//                       width: "4px",
-//                       background: "#54b226",
-//                       borderRadius: "4px",
-//                     }}
-//                   />
-//                 )} */}
-//               </Box>
-//             ))}
-//           </Box>
-//           <Box
-//             sx={{
-//               // width: "95%",
-//               // height: "100%",
-//               // p: 1,
-//               // maxWidth: "1280px",
-//               // display: "grid",
-//               // gridTemplateColumns: {
-//               //   xs: "repeat(2, 1fr)", // mobile
-//               //   sm: "repeat(2, 1fr)", // small tablet
-//               //   md: "repeat(6, 1fr)", // tablet
-//               //   lg: "repeat(10, 1fr)", // desktop
-//               // },
-//               // justifyContent: "center",
-//               // gap: { md: 1, xs: 2 },
-//               // flexWrap: "wrap",
-//               // overflowY: "scroll",
-
-//               flex: 1,
-//               p: 1,
-//               height: "70vh",
-
-//               display: "grid",
-//               gridTemplateColumns: {
-//                 xs: "repeat(2, 1fr)",
-//                 sm: "repeat(2, 1fr)",
-//                 md: "repeat(6, 1fr)",
-//                 lg: "repeat(6, 1fr)",
-//               },
-//               gap: { md: 2, xs: 1, sm: 2 },
-//               overflowY: "scroll",
-//             }}
-//           >
-//             {products.map((item) => (
-//               <Card
-//                 key={item.id}
-//                 sx={{
-//                   width: "100%", // 🔥 important for grid
-//                   height: { xs: "17rem", sm: "22rem", md: "19rem" },
-//                   // height: "100%",
-//                   cursor: "pointer",
-//                   borderRadius: 3,
-//                   border: "1px solid #e0e0e0",
-//                   boxShadow: "0 1px 6px rgba(0,0,0,0.1)",
-//                   position: "relative",
-
-//                   display: "flex",
-//                   flexDirection: "column",
-//                   justifyContent: "space-between",
-//                 }}
-//               >
-//                 {/* OFFER TAG */}
-//                 {/* {item.off && ( */}
-//                 <Box
-//                   sx={{
-//                     position: "absolute",
-//                     top: 0,
-//                     left: "1rem",
-//                     height: "20px",
-//                     width: "20px",
-//                     display: "flex",
-//                     alignItems: "center",
-//                     justifyContent: "center",
-//                     bgcolor: "#538CEE",
-//                     color: "#fff",
-//                     fontSize: 10,
-//                     fontWeight: 700,
-//                     p: 1,
-//                     borderBottomLeftRadius: 5,
-//                     borderBottomRightRadius: 5,
-//                     zIndex: 2,
-//                   }}
-//                 >
-//                   {item.discount ? `${item.discount}% OFF` : ""}
-//                 </Box>
-//                 {/* )} */}
-
-//                 {/* Image */}
-
-//                 {/* <CardMedia
-//                   component="img"
-//                   image={item.image}
-//                   alt={item.name}
-//                   sx={{
-//                     height: { xs: 110, sm: 200, md: 150 },
-//                     width: "100%",
-//                     objectFit: "contain",
-//                   }}
-//                 /> */}
-//                 <Box
-//                   sx={{
-//                     height: { xs: 120, sm: 140 },
-//                     width: "100%",
-//                     display: "flex",
-//                     alignItems: "center",
-//                     justifyContent: "center",
-//                     // p: 1,
-//                   }}
-//                 >
-//                   <Box
-//                     component="img"
-//                     src={item.image}
-//                     alt={item.name}
-//                     sx={{
-//                       maxHeight: "100%",
-//                       maxWidth: "100%",
-//                       objectFit: "contain", // 🔥 important
-//                     }}
-//                   />
-//                 </Box>
-
-//                 <CardContent sx={{ p: { xs: 1, sm: 1.5 }, flexGrow: 1 }}>
-//                   {/* ETA */}
-//                   <Box
-//                     sx={{
-//                       display: "inline-block",
-//                       bgcolor: "#f5f5f5",
-//                       px: 1,
-//                       py: "2px",
-//                       borderRadius: 1,
-//                       fontSize: 10,
-//                       fontWeight: 700,
-//                       mb: 1,
-//                     }}
-//                   >
-//                     {`⏱ ${item.time}`}
-//                   </Box>
-
-//                   {/* Title */}
-//                   <Typography
-//                     variant="body2"
-//                     sx={{
-//                       fontWeight: 600,
-//                       fontSize: 13,
-//                       height: 36,
-//                       overflow: "hidden",
-//                     }}
-//                   >
-//                     {item.name}
-//                   </Typography>
-
-//                   {/* Weight */}
-//                   <Typography variant="caption" color="text.secondary">
-//                     {item.weight}
-//                   </Typography>
-
-//                   {/* Price */}
-//                   <Box
-//                     sx={{
-//                       display: "flex",
-//                       justifyContent: "space-between",
-//                       alignItems: "center",
-//                       mt: 1,
-//                     }}
-//                   >
-//                     <Box>
-//                       <Typography fontWeight={700} fontSize={13}>
-//                         ₹{item.price}
-//                       </Typography>
-
-//                       {item.oldPrice && (
-//                         <Typography
-//                           sx={{
-//                             fontSize: 11,
-//                             textDecoration: "line-through",
-//                             color: "gray",
-//                           }}
-//                         >
-//                           ₹{item.oldPrice}
-//                         </Typography>
-//                       )}
-//                     </Box>
-
-//                     <Button
-//                       variant="outlined"
-//                       size="small"
-//                       sx={{
-//                         borderColor: "#0c831f",
-//                         color: "#0c831f",
-//                         fontWeight: 700,
-//                         borderRadius: 2,
-//                         px: 2,
-//                         minWidth: "auto",
-//                       }}
-//                     >
-//                       ADD
-//                     </Button>
-//                   </Box>
-//                 </CardContent>
-//               </Card>
-//             ))}
-//           </Box>
-//         </Box>
-//         {/* bottom */}
-//         <Box>
-//           <p>nsbjank</p>
-//         </Box>
-//       </Box>
-//     </>
-//   );
-// };
-
-// export default ProductLayout;

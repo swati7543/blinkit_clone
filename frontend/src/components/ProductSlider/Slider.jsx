@@ -8,10 +8,16 @@ import {
   CardMedia,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-
-const Slider = ({ title, products }) => {
+import { useDispatch } from "react-redux";
+import { addToCart } from "../../features/cart/cartSlice";
+// import defaultimg from "../../../public/img.jpg";
+const IMG_URL = import.meta.env.VITE_IMG_URL;
+const Slider = ({ products }) => {
+  const dispatch = useDispatch();
   console.log(products, "dl");
-  const navigate=useNavigate()
+  const navigate = useNavigate();
+  const categoryName = products?.[0]?.subCategory?.category?.name;
+
   return (
     <Box sx={{ width: "100%", py: 3 }}>
       {/* Header */}
@@ -24,7 +30,8 @@ const Slider = ({ title, products }) => {
         }}
       >
         <Typography variant="h6" fontWeight={700}>
-          {title}
+          {categoryName}
+          {/* category */}
         </Typography>
 
         <Typography
@@ -48,11 +55,11 @@ const Slider = ({ title, products }) => {
           "&::-webkit-scrollbar": { display: "none" },
         }}
       >
-        {products.map((item, index) => (
+        {products.map((item) => (
           <Card
-          // onClick={()=>navigate(`/product/${item.id}`)}
-          onClick={()=>navigate(`/productsdetail`)}
-            key={index}
+            onClick={() => navigate(`/products/${item.id}`)}
+            // onClick={() => navigate(`/productsdetail`)}
+            key={item.id}
             sx={{
               minWidth: 160,
               maxWidth: 180,
@@ -86,14 +93,16 @@ const Slider = ({ title, products }) => {
                 }}
               >
                 {item.off}
+                {/* const off = Math.round(((oldPrice - price) / oldPrice) * 100); */}
               </Box>
             )}
 
             {/* Image */}
+
             <CardMedia
               component="img"
-              image={item.img}
-              alt={item.name}
+              image={`${IMG_URL}/${item?.images?.[0]}`}
+              alt={item?.name || "product"}
               sx={{
                 height: 120,
                 objectFit: "contain",
@@ -164,6 +173,11 @@ const Slider = ({ title, products }) => {
                 </Box>
 
                 <Button
+                  onClick={(e) => {
+                    e.stopPropagation(); // 🔥 YE LINE IMPORTANT HAI
+                    dispatch(addToCart(item));
+                    alert("Item added to cart!");
+                  }}
                   variant="outlined"
                   size="small"
                   sx={{

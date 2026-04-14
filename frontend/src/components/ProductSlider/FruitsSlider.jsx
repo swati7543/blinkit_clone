@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Typography,
@@ -9,101 +9,112 @@ import {
   Slide,
 } from "@mui/material";
 import Slider from "./Slider";
+const BASE_URL = import.meta.env.VITE_BASE_URL;
+// const products = [
+//   {
+//     name: "Amul Masti Pouch Curd",
+//     weight: "390 g",
+//     price: 35,
+//     off: "29% OFF",
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/3af56c86-9a93-4d0c-a8d5-cf38493e4120.png",
+//   },
+//   {
+//     name: "Amul Masti Cup Curd",
+//     weight: "200 g",
+//     price: 24,
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/e47341cd-d920-4c0a-a9f2-20d663976cd0.png",
+//   },
+//   {
+//     name: "Amul Salted Butter",
+//     weight: "100 g",
+//     price: 58,
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/613787ac-f983-4cfb-b534-e219c8d47b39.png",
+//   },
+//   {
+//     name: "Sanchi Plain Pouch Curd",
+//     weight: "400 g",
+//     price: 34,
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/f766a72d-a63e-4c51-9ced-80a07bcad4f3.png",
+//   },
+//   {
+//     name: "Yolkers Classic White Eggs",
+//     weight: "30 pcs",
+//     price: 199,
+//     oldPrice: 305,
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/876111fb-d06d-4025-a58f-922e6492476e.png",
+//   },
+//   {
+//     name: "Amul Salted Butter",
+//     weight: "100 g",
+//     price: 58,
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/613787ac-f983-4cfb-b534-e219c8d47b39.png",
+//   },
+//   {
+//     name: "Sanchi Plain Pouch Curd",
+//     weight: "400 g",
+//     price: 34,
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/f766a72d-a63e-4c51-9ced-80a07bcad4f3.png",
+//   },
+//   {
+//     name: "Yolkers Classic White Eggs",
+//     weight: "30 pcs",
+//     price: 199,
+//     oldPrice: 305,
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/876111fb-d06d-4025-a58f-922e6492476e.png",
+//   },
+//   {
+//     name: "Amul Salted Butter",
+//     weight: "100 g",
+//     price: 58,
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/613787ac-f983-4cfb-b534-e219c8d47b39.png",
+//   },
+//   {
+//     name: "Sanchi Plain Pouch Curd",
+//     weight: "400 g",
+//     price: 34,
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/f766a72d-a63e-4c51-9ced-80a07bcad4f3.png",
+//   },
+//   {
+//     name: "Yolkers Classic White Eggs",
+//     weight: "30 pcs",
+//     price: 199,
+//     oldPrice: 305,
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/876111fb-d06d-4025-a58f-922e6492476e.png",
+//   },
+//   {
+//     name: "Amul Salted Butter",
+//     weight: "100 g",
+//     price: 58,
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/613787ac-f983-4cfb-b534-e219c8d47b39.png",
+//   },
+//   {
+//     name: "Sanchi Plain Pouch Curd",
+//     weight: "400 g",
+//     price: 34,
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/f766a72d-a63e-4c51-9ced-80a07bcad4f3.png",
+//   },
+//   {
+//     name: "Yolkers Classic White Eggs",
+//     weight: "30 pcs",
+//     price: 199,
+//     oldPrice: 305,
+//     off: "29% OFF",
+//     img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/876111fb-d06d-4025-a58f-922e6492476e.png",
+//   },
+// ];
 
-const products = [
-  {
-    name: "Amul Masti Pouch Curd",
-    weight: "390 g",
-    price: 35,
-    off: "29% OFF",
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/3af56c86-9a93-4d0c-a8d5-cf38493e4120.png",
-  },
-  {
-    name: "Amul Masti Cup Curd",
-    weight: "200 g",
-    price: 24,
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/e47341cd-d920-4c0a-a9f2-20d663976cd0.png",
-  },
-  {
-    name: "Amul Salted Butter",
-    weight: "100 g",
-    price: 58,
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/613787ac-f983-4cfb-b534-e219c8d47b39.png",
-  },
-  {
-    name: "Sanchi Plain Pouch Curd",
-    weight: "400 g",
-    price: 34,
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/f766a72d-a63e-4c51-9ced-80a07bcad4f3.png",
-  },
-  {
-    name: "Yolkers Classic White Eggs",
-    weight: "30 pcs",
-    price: 199,
-    oldPrice: 305,
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/876111fb-d06d-4025-a58f-922e6492476e.png",
-  },
-  {
-    name: "Amul Salted Butter",
-    weight: "100 g",
-    price: 58,
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/613787ac-f983-4cfb-b534-e219c8d47b39.png",
-  },
-  {
-    name: "Sanchi Plain Pouch Curd",
-    weight: "400 g",
-    price: 34,
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/f766a72d-a63e-4c51-9ced-80a07bcad4f3.png",
-  },
-  {
-    name: "Yolkers Classic White Eggs",
-    weight: "30 pcs",
-    price: 199,
-    oldPrice: 305,
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/876111fb-d06d-4025-a58f-922e6492476e.png",
-  },
-  {
-    name: "Amul Salted Butter",
-    weight: "100 g",
-    price: 58,
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/613787ac-f983-4cfb-b534-e219c8d47b39.png",
-  },
-  {
-    name: "Sanchi Plain Pouch Curd",
-    weight: "400 g",
-    price: 34,
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/f766a72d-a63e-4c51-9ced-80a07bcad4f3.png",
-  },
-  {
-    name: "Yolkers Classic White Eggs",
-    weight: "30 pcs",
-    price: 199,
-    oldPrice: 305,
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/876111fb-d06d-4025-a58f-922e6492476e.png",
-  },
-  {
-    name: "Amul Salted Butter",
-    weight: "100 g",
-    price: 58,
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/613787ac-f983-4cfb-b534-e219c8d47b39.png",
-  },
-  {
-    name: "Sanchi Plain Pouch Curd",
-    weight: "400 g",
-    price: 34,
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/f766a72d-a63e-4c51-9ced-80a07bcad4f3.png",
-  },
-  {
-    name: "Yolkers Classic White Eggs",
-    weight: "30 pcs",
-    price: 199,
-    oldPrice: 305,
-    off: "29% OFF",
-    img: "https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,w=270/da/cms-assets/cms/product/876111fb-d06d-4025-a58f-922e6492476e.png",
-  },
-];
-
-const ProductSlider = () => {
+const FruitsSlider = () => {
+  const [products, setProducts] = useState([]);
+  console.log(BASE_URL, "BASE_URL");
+  // API call
+  useEffect(() => {
+    fetch(`${BASE_URL}/products/category/fruits-vegetables`)
+      .then((res) => res.json())
+      .then((data) => {
+        console.log(data, "fruits data");
+        setProducts(data);
+      });
+  }, []);
   return (
     // <Box sx={{ width: "100%", py: 3 ,}}>
     //   {/* Header */}
@@ -250,4 +261,4 @@ const ProductSlider = () => {
   );
 };
 
-export default ProductSlider;
+export default FruitsSlider;

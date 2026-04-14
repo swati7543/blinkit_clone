@@ -1,82 +1,128 @@
 package com.example.demo.model;
+
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "products")
 public class Product {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
+    @Column(nullable = false)
+    private String name;
 
-    
-}   
+    @Column(nullable = false)
+    private double price;
+    private String weight;
+    private Double oldPrice;
+    // private String imageUrl;
 
+    // ✅ ONLY SubCategory relation
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "subcategory_id")
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    private SubCategory subCategory;
 
-// package com.example.demo.model;
+    @Transient
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String subCategoryKey;
 
-// import jakarta.persistence.*;
+    // 🔥 MULTIPLE IMAGES
+    @ElementCollection
+    @CollectionTable(name = "product_images", joinColumns = @JoinColumn(name = "product_id"))
+    @Column(name = "image_url")
+    private List<String> images;
 
-// @Entity
-// @Table(name = "products") // optional (table ka naam define kar diya)
-// public class Product {
+    // 🔥 EMBEDDED DETAILS
+    @Embedded
+    private ProductDetails details;
 
-//     @Id
-//     @GeneratedValue(strategy = GenerationType.IDENTITY)
-//     private Long id;
+    public Product() {
+    }
 
-//     @Column(nullable = false)
-//     private String name;
+    // ✅ constructor (Category object use hoga)
+    // public Product(String name, double price, String imageUrl,
+    // Category category, String weight, Double oldPrice) {
+    // this.name = name;
+    // this.price = price;
+    // this.imageUrl = imageUrl;
+    // this.category = category;
+    // this.weight = weight;
+    // this.oldPrice = oldPrice;
+    // }
 
-//     private double price;
+    public Long getId() {
+        return id;
+    }
 
-//     private String image;
+    public String getName() {
+        return name;
+    }
 
-//     private String category;
+    public void setName(String name) {
+        this.name = name;
+    }
 
-//     // 🔹 Default constructor (IMPORTANT for JPA)
-//     public Product() {
-//     }
+    public double getPrice() {
+        return price;
+    }
 
-//     // 🔹 Parameterized constructor
-//     public Product(String name, double price, String image, String category) {
-//         this.name = name;
-//         this.price = price;
-//         this.image = image;
-//         this.category = category;
-//     }
+    public void setPrice(double price) {
+        this.price = price;
+    }
 
-//     // 🔹 Getters & Setters
+    public String getWeight() {
+        return weight;
+    }
 
-//     public Long getId() {
-//         return id;
-//     }
+    public void setWeight(String weight) {
+        this.weight = weight;
+    }
 
-//     // id ka setter generally nahi dete (auto generate hoti hai)
+    public Double getOldPrice() {
+        return oldPrice;
+    }
 
-//     public String getName() {
-//         return name;
-//     }
+    public void setOldPrice(Double oldPrice) {
+        this.oldPrice = oldPrice;
+    }
 
-//     public void setName(String name) {
-//         this.name = name;
-//     }
+    public String getSubCategoryKey() {
+        return subCategoryKey;
+    }
 
-//     public double getPrice() {
-//         return price;
-//     }
+    public void setSubCategoryKey(String subCategoryKey) {
+        this.subCategoryKey = subCategoryKey;
+    }
 
-//     public void setPrice(double price) {
-//         this.price = price;
-//     }
+    public SubCategory getSubCategory() {
+        return subCategory;
+    }
 
-//     public String getImage() {
-//         return image;
-//     }
+    public void setSubCategory(SubCategory subCategory) {
+        this.subCategory = subCategory;
+    }
 
-//     public void setImage(String image) {
-//         this.image = image;
-//     }
+    public List<String> getImages() {
+        return images;
+    }
 
-//     public String getCategory() {
-//         return category;
-//     }
+    public void setImages(List<String> images) {
+        this.images = images;
+    }
 
-//     public void setCategory(String category) {
-//         this.category = category;
-//     }
-// }
+    public ProductDetails getDetails() {
+        return details;
+    }
+
+    public void setDetails(ProductDetails details) {
+        this.details = details;
+    }
+}

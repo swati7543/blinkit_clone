@@ -2,6 +2,8 @@ import React from "react";
 import Navbar from "../components/Navbar/Navbar";
 import Footer from "../components/Footer/Footer";
 import "./MainLayout.css";
+import BottomBar from "../components/CartContent/BottomBar";
+import { Box } from "@mui/material";
 
 const MainLayout = ({ children }) => {
   return (
@@ -12,6 +14,9 @@ const MainLayout = ({ children }) => {
       <div className="layout-content">
         <main className="layout-main">{children}</main>
       </div>
+      <Box sx={{mt:5}}>
+      <BottomBar />
+      </Box>
 
       <footer className="layout-footer">
         <Footer />

@@ -1,16 +1,16 @@
 import React, { useState } from "react";
 import { Box, Typography } from "@mui/material";
-import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-const ProductDetailsSection = () => {
+import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
+import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+const ProductDetailsSection = ({ productDetails }) => {
   const [showMore, setShowMore] = useState(false);
 
   return (
     <Box
       sx={{
-        borderTop: "1px solid #e0e0e0",
-        pt: 2,
-        mt: 2,
+        borderTop: { md: "1px solid #e0e0e0", xs: "none", sm: "none" },
+        pt: { md: 2, xs: 0, sm: 0 },
+        mt: { md: 2, xs: 0, sm: 0 },
         maxWidth: "700px",
       }}
     >
@@ -20,12 +20,12 @@ const ProductDetailsSection = () => {
       </Typography>
 
       {/* Always visible content */}
-      <Box mb={1}>
+      {/* <Box mb={1}>
         <Typography fontWeight={400}>Health Benefits</Typography>
         <Typography color="text.secondary">
           Enhances Skin & Hair Health
         </Typography>
-      </Box>
+      </Box> */}
 
       {/* Expandable Content */}
       {showMore && (
@@ -34,33 +34,44 @@ const ProductDetailsSection = () => {
             Description
           </Typography>
           <Typography fontSize={12}>
-            Onion is a staple in India and are commonly chopped and used as an
-            ingredient in various hearty warm dishes. They are versatile and can
-            be baked, boiled, braised, grilled, fried, roasted, sautéed, or
-            eaten raw in salads.
+            {productDetails?.details?.description}
           </Typography>
 
-          <Typography fontWeight={400}  fontSize={14}>
+          <Typography fontWeight={400} fontSize={14}>
             Unit
           </Typography>
-          <Typography fontSize={12}>1 kg</Typography>
+          <Typography fontSize={12}>{productDetails?.weight}</Typography>
 
           <Typography fontWeight={400} fontSize={14}>
             Shelf Life
           </Typography>
-          <Typography fontSize={12}>3 days</Typography>
+          <Typography fontSize={12}>
+            {productDetails?.details?.expiry}
+          </Typography>
 
           <Typography fontWeight={400} fontSize={14}>
-            Disclaimer
+            Brand
           </Typography>
           <Typography fontSize={12}>
-            Every effort is made to maintain the accuracy of all information. However, actual product packaging and materials may contain more and/or different information. It is recommended not to solely rely on the information presented.
+            {productDetails?.details?.brand}
+          </Typography>
+          <Typography fontWeight={400} fontSize={14}>
+            Nutrition
+          </Typography>
+          <Typography fontSize={12}>
+            {productDetails?.details?.nutrition}
+          </Typography>
+          <Typography fontWeight={400} fontSize={14}>
+            Ingredients
+          </Typography>
+          <Typography fontSize={12}>
+            {productDetails?.details?.ingredients}
           </Typography>
 
           <Typography fontWeight={400} fontSize={14}>
             Customer Care Details
           </Typography>
-          <Typography fontSize={12}>Email: info@blinkit.com</Typography>
+          <Typography fontSize={12}>Email: info@xsz.com</Typography>
 
           <Typography fontWeight={400} fontSize={14}>
             Country of Origin
@@ -79,14 +90,14 @@ const ProductDetailsSection = () => {
             Seller
           </Typography>
           <Typography fontSize={12}>
-            ZOMATO HYPERPURE PRIVATE LIMITED <br />
+            TOMATO HYPERPURE PRIVATE LIMITED <br />
             Bhopal 462001
           </Typography>
 
           <Typography fontWeight={400} fontSize={14}>
             Seller FSSAI
           </Typography>
-          <Typography fontSize={12}>10020064002537</Typography>
+          <Typography fontSize={12}>148582xxxxxxxx37</Typography>
         </Box>
       )}
 
@@ -104,11 +115,7 @@ const ProductDetailsSection = () => {
         }}
       >
         {showMore ? "View less details" : "View more details"}
-        {showMore ? (
-          <ArrowDropUpIcon />
-        ) : (
-          <ArrowDropDownIcon />
-        )}
+        {showMore ? <ArrowDropUpIcon /> : <ArrowDropDownIcon />}
       </Box>
     </Box>
   );
